@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #dc3545, #ff6f61);
+    }
+
+    .request-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .request-card {
+        width: 100%;
+        max-width: 450px;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        background: #fff;
+    }
+
+    .request-card h3 {
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .request-card input,
+    .request-card textarea {
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .request-card textarea {
+        resize: none;
+        height: 100px;
+    }
+
+    .request-card input:focus,
+    .request-card textarea:focus {
+        box-shadow: none;
+        border-color: #dc3545;
+    }
+
+    .request-btn {
+        border-radius: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .request-btn:hover {
+        background-color: #bb2d3b;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="request-container">
+    <form method="post" class="card p-4 request-card">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h3>Request Blood</h3>
+
+        <input name="group" class="form-control mb-3"
+               placeholder="Blood Group (e.g. B+)" required>
+
+        <input name="units" class="form-control mb-3"
+               placeholder="Units (ml)" required>
+
+        <textarea name="reason" class="form-control mb-3"
+                  placeholder="Reason for request" required></textarea>
+
+        <button class="btn btn-danger request-btn w-100">
+            Submit Request
+        </button>
+    </form>
+</div>
+{% endblock %}

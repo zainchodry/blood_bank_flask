@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .staff-container {
+        padding: 30px;
+    }
+
+    .staff-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+
+    .table th {
+        background-color: #0d6efd;
+        color: #fff;
+        text-align: center;
+    }
+
+    .table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .approve-btn {
+        border-radius: 8px;
+        font-weight: 500;
+        transition: 0.3s;
+    }
+
+    .approve-btn:hover {
+        transform: translateY(-1px);
+    }
+</style>
+
+<div class="staff-container">
+    <h3 class="staff-title">Pending Donations</h3>
+
+    <div class="card card-custom">
+        <div class="card-body">
+            <table class="table table-bordered mb-0">
+                <tr>
+                    <th>Donor</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for d in donations %}
+                <tr>
+                    <td>{{ d.donor_id }}</td>
+                    <td>{{ d.blood_group }}</td>
+                    <td>{{ d.units }}</td>
+                    <td>
+                        <a href="/staff/approve/{{ d.id }}"
+                           class="btn btn-success btn-sm approve-btn">
+                            Approve
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

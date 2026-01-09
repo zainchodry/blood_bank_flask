@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .requests-container {
+        padding: 30px;
+    }
+
+    .requests-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+
+    .table th {
+        background-color: #dc3545;
+        color: #fff;
+        text-align: center;
+    }
+
+    .table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+        color: #000;
+    }
+
+    .status-approved {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .status-rejected {
+        background-color: #dc3545;
+        color: #fff;
+    }
+
+    .comment-text {
+        font-size: 14px;
+        color: #555;
+    }
+</style>
+
+<div class="requests-container">
+    <h3 class="requests-title">My Blood Requests</h3>
+
+    <div class="card card-custom">
+        <div class="card-body">
+            <table class="table table-bordered mb-0">
+                <tr>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                    <th>Doctor Comment</th>
+                </tr>
+
+                {% for r in requests %}
+                <tr>
+                    <td>{{ r.blood_group }}</td>
+                    <td>{{ r.units }}</td>
+                    <td>
+                        <span class="status-badge
+                            {% if r.status == 'approved' %}status-approved
+                            {% elif r.status == 'rejected' %}status-rejected
+                            {% else %}status-pending{% endif %}">
+                            {{ r.status|capitalize }}
+                        </span>
+                    </td>
+                    <td class="comment-text">
+                        {{ r.doctor_comment or "—" }}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

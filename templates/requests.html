@@ -1,0 +1,95 @@
+{% extends 'base.html' %} {% block content %}
+<style>
+  body {
+    background-color: #f4f6f9;
+  }
+
+  .doctor-container {
+    padding: 30px;
+  }
+
+  .doctor-title {
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 25px;
+  }
+
+  .card-custom {
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    border: none;
+  }
+
+  .table th {
+    background-color: #198754;
+    color: #fff;
+    text-align: center;
+  }
+
+  .table td {
+    vertical-align: middle;
+    text-align: center;
+  }
+
+  .action-form input {
+    border-radius: 8px;
+  }
+
+  .action-form button {
+    border-radius: 8px;
+    font-weight: 500;
+    transition: 0.3s;
+  }
+
+  .action-form button:hover {
+    transform: translateY(-1px);
+  }
+</style>
+
+<div class="doctor-container">
+  <h3 class="doctor-title">Pending Blood Requests</h3>
+
+  <div class="card card-custom">
+    <div class="card-body">
+      <table class="table table-bordered mb-0">
+        <tr>
+          <th>Blood Group</th>
+          <th>Units</th>
+          <th>Reason</th>
+          <th>Action</th>
+        </tr>
+
+        {% for r in requests %}
+        <tr>
+          <td>{{ r.blood_group }}</td>
+          <td>{{ r.units }}</td>
+          <td>{{ r.reason }}</td>
+          <td>
+            <form
+              method="post"
+              action="/doctor/approve/{{ r.id }}"
+              class="action-form"
+            >
+              <input
+                type="hidden"
+                name="csrf_token"
+                value="{{ csrf_token() }}"
+              />
+              <input
+                name="comment"
+                class="form-control mb-2"
+                placeholder="Doctor comment"
+                required
+              />
+              <button class="btn btn-success btn-sm w-100">
+                Approve / Reject
+              </button>
+            </form>
+          </td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}

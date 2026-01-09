@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .history-container {
+        padding: 30px;
+    }
+
+    .history-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+
+    .table th {
+        background-color: #dc3545;
+        color: #fff;
+        text-align: center;
+    }
+
+    .table td {
+        vertical-align: middle;
+        text-align: center;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+        color: #000;
+    }
+
+    .status-approved {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .status-rejected {
+        background-color: #dc3545;
+        color: #fff;
+    }
+</style>
+
+<div class="history-container">
+    <h3 class="history-title">Donation History</h3>
+
+    <div class="card card-custom">
+        <div class="card-body">
+            <table class="table table-striped mb-0">
+                <tr>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                </tr>
+
+                {% for d in donations %}
+                <tr>
+                    <td>{{ d.blood_group }}</td>
+                    <td>{{ d.units }}</td>
+                    <td>
+                        <span class="status-badge
+                            {% if d.status == 'approved' %}status-approved
+                            {% elif d.status == 'rejected' %}status-rejected
+                            {% else %}status-pending{% endif %}">
+                            {{ d.status|capitalize }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}

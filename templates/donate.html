@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background: linear-gradient(135deg, #dc3545, #ff6f61);
+    }
+
+    .donate-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .donate-card {
+        width: 100%;
+        max-width: 420px;
+        border-radius: 15px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        background: #fff;
+    }
+
+    .donate-card h3 {
+        font-weight: 600;
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .donate-card input {
+        border-radius: 10px;
+        padding: 10px;
+    }
+
+    .donate-card input:focus {
+        box-shadow: none;
+        border-color: #dc3545;
+    }
+
+    .donate-btn {
+        border-radius: 10px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        transition: 0.3s;
+    }
+
+    .donate-btn:hover {
+        background-color: #bb2d3b;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="donate-container">
+    <form method="post" class="card p-4 donate-card">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h3>Donate Blood</h3>
+
+        <input name="group" class="form-control mb-3"
+               placeholder="Blood Group (e.g. A+)" required>
+
+        <input name="units" class="form-control mb-3"
+               placeholder="Units (ml)" required>
+
+        <button class="btn btn-danger donate-btn w-100">
+            Submit Donation
+        </button>
+    </form>
+</div>
+{% endblock %}

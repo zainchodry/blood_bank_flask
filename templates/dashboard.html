@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    body {
+        background-color: #f4f6f9;
+    }
+
+    .dashboard-container {
+        padding: 30px;
+    }
+
+    .dashboard-title {
+        font-weight: 600;
+        color: #333;
+        margin-bottom: 25px;
+    }
+
+    .card-custom {
+        border-radius: 15px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        border: none;
+    }
+
+    .table th {
+        background-color: #dc3545;
+        color: #fff;
+        text-align: center;
+    }
+
+    .table td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-bottom: 15px;
+        color: #555;
+    }
+
+    .status-badge {
+        padding: 6px 12px;
+        border-radius: 20px;
+        font-size: 13px;
+        font-weight: 500;
+    }
+
+    .status-pending {
+        background-color: #ffc107;
+        color: #000;
+    }
+
+    .status-approved {
+        background-color: #28a745;
+        color: #fff;
+    }
+
+    .status-rejected {
+        background-color: #dc3545;
+        color: #fff;
+    }
+</style>
+
+<div class="dashboard-container">
+    <h3 class="dashboard-title">Admin Dashboard</h3>
+
+    <!-- Blood Inventory -->
+    <div class="card card-custom mb-4">
+        <div class="card-body">
+            <h5 class="section-title">Blood Inventory</h5>
+            <table class="table table-bordered mb-0">
+                <tr>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                </tr>
+                {% for s in stock %}
+                <tr>
+                    <td>{{ s.blood_group }}</td>
+                    <td>{{ s.units }}</td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+
+    <!-- Requests -->
+    <div class="card card-custom">
+        <div class="card-body">
+            <h5 class="section-title">All Requests</h5>
+            <table class="table table-striped mb-0">
+                <tr>
+                    <th>ID</th>
+                    <th>Blood Group</th>
+                    <th>Units</th>
+                    <th>Status</th>
+                </tr>
+                {% for r in requests %}
+                <tr>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.blood_group }}</td>
+                    <td>{{ r.units }}</td>
+                    <td>
+                        <span class="status-badge 
+                            {% if r.status == 'approved' %}status-approved
+                            {% elif r.status == 'rejected' %}status-rejected
+                            {% else %}status-pending{% endif %}">
+                            {{ r.status|capitalize }}
+                        </span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
